@@ -12,12 +12,12 @@ import java.time.LocalDateTime;
 @ToString
 @MappedSuperclass
 public class BaseEntity {
-    @Column(updatable = false)
+    @Column(name = "CREATE_AT",updatable = false)
     private LocalDateTime createdAt;
-    @Column(updatable = false)
+    @Column(name = "CREATE_BY",updatable = false)
     private String createBy;
-    @Column(insertable = false)
+    @Column(name = "UPDATE_AT",insertable = false)
     private LocalDateTime updateAt;
-    @Column(insertable = false)
+    @Column(name = "UPDATE_BY",insertable = false)
     private String updateBy;
 }
