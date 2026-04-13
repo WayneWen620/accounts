@@ -1,0 +1,26 @@
+services:
+  accounts:
+    image: "wenyang620/accounts:s1"
+    container_name: accounts-ms
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - eazybank
+  accounts2:
+    image: "wenyang620/accounts:s2"
+    container_name: accounts2-ms
+    ports:
+      - "8081:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - eazybank
+networks:
+  eazybank:
+    driver: "bridge"
